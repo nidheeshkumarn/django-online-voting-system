@@ -1,0 +1,13 @@
+{% extends 'voting_app/base.html' %}
+{% block content %}
+    <h2>Admin Dashboard</h2>
+    <p>From here, you can manage the system. For full control to add/update/delete elections and candidates, please use the Django Admin Interface.</p>
+    <a href="{% url 'admin:index' %}">Go to Admin Interface</a>
+    <hr>
+    <h3>All Elections in System</h3>
+    <ul>
+        {% for election in elections %}
+            <li>{{ election.title }} (Starts: {{ election.start_date }}, Ends: {{ election.end_date }})</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

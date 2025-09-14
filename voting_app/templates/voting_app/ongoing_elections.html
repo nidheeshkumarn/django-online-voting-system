@@ -1,0 +1,14 @@
+{% extends 'voting_app/base.html' %}
+{% block content %}
+    <h2>Ongoing Elections</h2>
+    {% for election in elections %}
+        <div>
+            <h3>{{ election.title }}</h3>
+            <p>Ends: {{ election.end_date }}</p>
+            <a href="{% url 'cast_vote' election.id %}">Go to Ballot</a>
+        </div>
+        <hr>
+    {% empty %}
+        <p>There are no ongoing elections.</p>
+    {% endfor %}
+{% endblock %}

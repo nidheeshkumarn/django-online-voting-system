@@ -1,0 +1,14 @@
+{% extends 'voting_app/base.html' %}
+{% block content %}
+    <h2>Expired Elections</h2>
+    {% for election in elections %}
+        <div>
+            <h3>{{ election.title }}</h3>
+            <p>Ended on: {{ election.end_date }}</p>
+            <a href="{% url 'election_results' election.id %}">View Results</a>
+        </div>
+        <hr>
+    {% empty %}
+        <p>There are no expired elections to show.</p>
+    {% endfor %}
+{% endblock %}

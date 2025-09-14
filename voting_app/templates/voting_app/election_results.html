@@ -1,0 +1,14 @@
+{% extends 'voting_app/base.html' %}
+{% block content %}
+    <h2>Results for: {{ election.title }}</h2>
+    {% if results %}
+        <ul>
+        {% for candidate in results %}
+            <li>{{ candidate.name }}: {{ candidate.vote_count }} vote(s)</li>
+        {% endfor %}
+        </ul>
+        <p><strong>Winner: {{ results.first.name }}</strong></p>
+    {% else %}
+        <p>No votes were cast in this election.</p>
+    {% endif %}
+{% endblock %}

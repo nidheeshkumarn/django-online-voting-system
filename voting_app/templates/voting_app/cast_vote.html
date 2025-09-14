@@ -1,0 +1,14 @@
+{% extends 'voting_app/base.html' %}
+{% block content %}
+    <h2>{{ election.title }}</h2>
+    <p>Please select one candidate and cast your vote.</p>
+    <form method="post">
+        {% csrf_token %}
+        {% for candidate in candidates %}
+            <input type="radio" name="candidate" id="candidate{{ candidate.id }}" value="{{ candidate.id }}" required>
+            <label for="candidate{{ candidate.id }}">{{ candidate.name }}</label><br>
+        {% endfor %}
+        <br>
+        <button type="submit">Cast My Vote</button>
+    </form>
+{% endblock %}
